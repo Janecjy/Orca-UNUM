@@ -15,16 +15,16 @@ fi
 
 HOSTS=$1
 
-TARBALL=testbed.tar.gz
-tar -czf $TARBALL rl-module/ scripts/ cloudlab/ src/ traces/ models/ *.sh *.json
+# TARBALL=testbed.tar.gz
+# tar -czf $TARBALL rl-module/ scripts/ cloudlab/ src/ traces/ models/ *.sh *.json
 
 
 for host in $HOSTS; do
   echo "Pushing to $host ..."
   # Move the train_dir/ to a new location.
-  # ssh -o StrictHostKeyChecking=no $host 'if [ -d ~/ConstrainedOrca/rl-module/train_dir ]; then mv ~/ConstrainedOrca/rl-module/train_dir ~/; else mkdir -p ~/train_dir; fi'
+  ssh -o StrictHostKeyChecking=no $host 'if [ -d ~/ConstrainedOrca/rl-module/train_dir ]; then mv ~/ConstrainedOrca/rl-module/train_dir ~/; else mkdir -p ~/train_dir; fi'
   ssh -o StrictHostKeyChecking=no $host "rm -rfv ~/ConstrainedOrca/; mkdir -p ~/ConstrainedOrca/;"
-  scp -q -o StrictHostKeyChecking=no $TARBALL $host:~/ConstrainedOrca/$TARBALL >/dev/null 2>&1 &
+  ssh -A -o StrictHostKeyChecking=no $host "cd ~;  git clone git@github.com:debajit15kgp/Orcaplus.git ConstrainedOrca;" 2>&1 &
   # scp -r -o StrictHostKeyChecking=no /Users/debajitchakraborty/Desktop/graphs/new/Orca++/ConstrainedOrca/models $host:/users/debajit/ConstrainedOrca/ &&
   # scp -o StrictHostKeyChecking=no /Users/debajitchakraborty/Desktop/graphs/new/Orca++/ConstrainedOrca/src/orca-server-mahimahi_v2.cc $host:/users/debajit/ConstrainedOrca/src/ &
   # scp -o StrictHostKeyChecking=no /Users/debajitchakraborty/Desktop/graphs/correct-new/Orca++/ConstrainedOrca/rl-module/d5_v2.py $host:/users/debajit/ConstrainedOrca/rl-module/ &
@@ -34,13 +34,13 @@ for host in $HOSTS; do
 done
 wait
 
-for host in $HOSTS; do
-  echo "Removing tar ball on $host ..."
-  ssh -o StrictHostKeyChecking=no $host "cd ~/ConstrainedOrca/; tar -xzf ~/ConstrainedOrca/$TARBALL 2>&1; rm ~/ConstrainedOrca/$TARBALL" &
-done
-wait
+# for host in $HOSTS; do
+#   echo "Removing tar ball on $host ..."
+#   ssh -o StrictHostKeyChecking=no $host "cd ~/ConstrainedOrca/; tar -xzf ~/ConstrainedOrca/$TARBALL 2>&1; rm ~/ConstrainedOrca/$TARBALL" &
+# done
+# wait
 
-rm -f $TARBALL
+# rm -f $TARBALL
 
 # Move the train_dir/ back to the original location.
 # for host in $HOSTS; do
