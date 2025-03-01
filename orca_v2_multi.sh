@@ -41,11 +41,11 @@ if [ $# -eq 17 ] || [ $# -eq 18 ]; then
     echo "Make sure learner node and all actor nodes have no running processes before beginning..."
     echo "Found actor IPs: $ACTOR_NODE_IPS"
     sudo killall -s9 python client orca-server-mahimahi_v0 orca-server-mahimahi_v2 || true
-    ~/ConstrainedOrca/build_v2.sh; rm /mydata/env-log /mydata/mahimahi-log; rm -rf ~/ConstrainedOrca/rl-module/training_log; rm -rf /mydata/train_dir/{$seed}
+    ~/ConstrainedOrca/build_v2.sh; rm /mydata/env-log /mydata/mahimahi-log; rm -rf ~/ConstrainedOrca/rl-module/training_log; rm -rf /mydata/train_dir/seed{$seed}
     for actor_ip in $ACTOR_NODE_IPS
     do  
         ssh -o StrictHostKeyChecking=no ${cloudlab_username}@$actor_ip "sudo killall -s15 python client orca-server-mahimahi_v0 orca-server-mahimahi_v2; ps aux | grep "[C]onstrainedOrca" | tr -s ' ' | cut -d ' ' -f2 | xargs kill -9;" || true
-        ssh -o StrictHostKeyChecking=no ${cloudlab_username}@$actor_ip "~/ConstrainedOrca/build_v2.sh; rm /mydata/env-log /mydata/mahimahi-log; rm -rf ~/ConstrainedOrca/rl-module/training_log; rm -rf /mydata/train_dir/{$seed}"
+        ssh -o StrictHostKeyChecking=no ${cloudlab_username}@$actor_ip "~/ConstrainedOrca/build_v2.sh; rm /mydata/env-log /mydata/mahimahi-log; rm -rf ~/ConstrainedOrca/rl-module/training_log; rm -rf /mydata/train_dir/seed{$seed}"
     done
 
     bw_array=`echo $(seq 6 6 192) | xargs`
