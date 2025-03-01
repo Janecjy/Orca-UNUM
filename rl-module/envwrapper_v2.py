@@ -415,8 +415,8 @@ class TCP_Env_Wrapper(object):
         reward = 0
         state = np.zeros(1)
         w = s0
-        logger.info("s0 length: "+str(len(s0)))
-        logger.info("Input params: "+str(self.params.dict['input_dim']))
+        logger.info(str(self.config.task)+"s0 length: "+str(len(s0)))
+        logger.info(str(self.config.task)+"Input params: "+str(self.params.dict['input_dim']))
         # TODO: why would this fall into the second branch?
         if len(s0) == (self.params.dict["input_dim"]):
             d = s0[0]
