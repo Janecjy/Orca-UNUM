@@ -36,6 +36,46 @@ from models import create_mask
 import logging
 
 
+# Define log file path
+LOG_FILE = "/mydata/env-log"
+
+# Redirect print statements to log file
+class LoggerWriter:
+    def __init__(self, log_func):
+        self.log_func = log_func  # log_func should be logger.info or logger.error
+
+    def write(self, message):
+        if message.strip():  # Avoid logging empty lines
+            self.log_func(message.strip())
+
+    def flush(self):  # Required for compatibility with sys.stdout
+        pass
+
+# Set up logging with a function so we can reconfigure it later
+def setup_logging(log_path):
+    # Clear existing handlers if any
+    if logger.handlers:
+        for handler in logger.handlers:
+            logger.removeHandler(handler)
+    
+    # Configure the logger
+    logging.basicConfig(
+        filename=log_path,
+        filemode="a",  # Append mode
+        format="%(asctime)s - %(levelname)s - %(message)s",
+        level=logging.INFO,
+        force=True  # Ensure configuration is applied
+    )
+    
+    # Redirect stdout and stderr to log file
+    sys.stdout = LoggerWriter(logger.info)
+    sys.stderr = LoggerWriter(logger.error)
+    
+    print(f"Logging initialized. All output will be saved to {log_path}")
+
+# Initial setup with default path
+setup_logging(LOG_FILE)
+
 class Env_Wrapper(object):
     def __init__(self, name):
 
@@ -195,6 +235,13 @@ class TCP_Env_Wrapper(object):
             signal.signal(signal.SIGTERM, self.handler_term)
             if self.config.load is not None and self.use_normalizer == True:
                 _ = self.normalizer.load_stats()
+                global LOG_FILE
+                # Create a new log file path with the task ID
+                task_specific_log_file = f"/mydata/env-log-{config.task}"
+                LOG_FILE = task_specific_log_file
+                # Reconfigure logging with the new path
+                setup_logging(LOG_FILE)
+                print(f"Updated logging path for task {config.task}")
                 
             # Define log file path
             LOG_FILE = "/mydata/env-log"+str(self.config.task)
