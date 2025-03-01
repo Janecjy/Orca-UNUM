@@ -649,7 +649,7 @@ def main():
         now = datetime.datetime.now()
         # Create the directory for saving the model.
         model_dir = os.path.join(
-            config.base_path,
+            "/mydata",
             params.dict["logdir"],
             f"seed{seed}",
         )
