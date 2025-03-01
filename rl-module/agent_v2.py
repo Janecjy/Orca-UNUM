@@ -223,7 +223,7 @@ class Agent:
         self.s_dim = s_dim
         self.a_dim = a_dim
         self.gamma = gamma
-        self.train_dir = "./train_dir"
+        self.train_dir = "/mydata/train_dir"
         self.step_epochs = tf.Variable(0, trainable=False, name="epoch")
         self.global_step = tf.train.get_or_create_global_step(graph=None)
 

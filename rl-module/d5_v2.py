@@ -420,6 +420,39 @@ class learner_killer:
         print("-----------------------Learner's killed---------------------")
         sys.exit(0)
 
+# Define log file path
+LOG_FILE = "/mydata/d5-log"
+
+# Set up logging
+logging.basicConfig(
+    filename=LOG_FILE,
+    filemode="a",  # Append mode
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    level=logging.INFO
+)
+
+# Create logger object
+logger = logging.getLogger()
+
+# Redirect print statements to log file
+class LoggerWriter:
+    def __init__(self, log_func):
+        self.log_func = log_func  # log_func should be logger.info or logger.error
+
+    def write(self, message):
+        if message.strip():  # Avoid logging empty lines
+            self.log_func(message.strip())
+
+    def flush(self):  # Required for compatibility with sys.stdout
+        pass
+
+# Redirect stdout and stderr to log file
+sys.stdout = LoggerWriter(logger.info)
+sys.stderr = LoggerWriter(logger.error)
+
+# Example usage: print("This will be logged in /mydata/env-log")
+print("Logging initialized. All output will be saved to ===============================", LOG_FILE)
+    
 
 def main():
 

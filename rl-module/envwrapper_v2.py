@@ -64,7 +64,7 @@ def setup_logging(log_path):
         filemode="a",  # Append mode
         format="%(asctime)s - %(levelname)s - %(message)s",
         level=logging.INFO,
-        force=True  # Ensure configuration is applied
+        # force=True  # Ensure configuration is applied
     )
     
     # Redirect stdout and stderr to log file
@@ -242,39 +242,6 @@ class TCP_Env_Wrapper(object):
                 # Reconfigure logging with the new path
                 setup_logging(LOG_FILE)
                 print(f"Updated logging path for task {config.task}")
-                
-            # Define log file path
-            LOG_FILE = "/mydata/env-log"+str(self.config.task)
-
-            # Set up logging
-            logging.basicConfig(
-                filename=LOG_FILE,
-                filemode="a",  # Append mode
-                format="%(asctime)s - %(levelname)s - %(message)s",
-                level=logging.INFO
-            )
-
-            # Create logger object
-            self.logger = logging.getLogger()
-
-            # Redirect print statements to log file
-            class LoggerWriter:
-                def __init__(self, log_func):
-                    self.log_func = log_func  # log_func should be logger.info or logger.error
-
-                def write(self, message):
-                    if message.strip():  # Avoid logging empty lines
-                        self.log_func(message.strip())
-
-                def flush(self):  # Required for compatibility with sys.stdout
-                    pass
-
-            # Redirect stdout and stderr to log file
-            sys.stdout = LoggerWriter(self.logger.info)
-            sys.stderr = LoggerWriter(self.logger.error)
-
-            # Example usage: print("This will be logged in /mydata/env-log")
-            print("Logging initialized. All output will be saved to", LOG_FILE)
             
 
     def handler_term(self, signum, frame):
@@ -397,7 +364,7 @@ class TCP_Env_Wrapper(object):
 
             except sysv_ipc.ExistentialError:
                 print("No shared memory Now, python ends gracefully :)")
-                self.logger.info("No shared memory Now, python ends gracefully :)")
+                logger.info("No shared memory Now, python ends gracefully :)")
                 sys.exit(0)
 
             memory_value = memory_value.decode("unicode_escape")
@@ -448,8 +415,8 @@ class TCP_Env_Wrapper(object):
         reward = 0
         state = np.zeros(1)
         w = s0
-        self.logger.info("s0 length: "+str(len(s0)))
-        self.logger.info("Input params: "+str(self.params.dict['input_dim']))
+        logger.info("s0 length: "+str(len(s0)))
+        logger.info("Input params: "+str(self.params.dict['input_dim']))
         # TODO: why would this fall into the second branch?
         if len(s0) == (self.params.dict["input_dim"]):
             d = s0[0]
@@ -599,10 +566,10 @@ class TCP_Env_Wrapper(object):
 
             # state is currently something like shape (N,).
             # We'll do:
-            self.logger.info(f"state shape: {state.shape}")
-            self.logger.info(f"transformer_embedding shape: {self.current_transformer_embedding.shape}")
+            logger.info(f"state shape: {state.shape}")
+            logger.info(f"transformer_embedding shape: {self.current_transformer_embedding.shape}")
             state = np.concatenate([state, self.current_transformer_embedding], axis=0)
-            self.logger.info(f"new state shape: {state.shape}")
+            logger.info(f"new state shape: {state.shape}")
 
             self.prev_rid = rid
             return (
@@ -747,7 +714,7 @@ class Normalizer:
             json.dump(dic, fp)
 
         print("--------save stats at{}--------".format(self.params.dict["train_dir"]))
-        self.logger.info(
+        logger.info(
             "--------save stats at{}--------".format(self.params.dict["train_dir"])
         )
 
