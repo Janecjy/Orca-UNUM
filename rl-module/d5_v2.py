@@ -841,9 +841,7 @@ def main():
                 allow_soft_placement=True,
                 device_filters=filters,
             )
-            
-            saver = tf.train.Saver(max_to_keep=None)
-            
+                        
             if params.dict["single_actor_eval"]:
                 mon_sess = tf.train.SingularMonitoredSession(
                     checkpoint_dir=params.dict["ckptdir"]

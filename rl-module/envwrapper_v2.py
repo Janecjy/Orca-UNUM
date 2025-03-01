@@ -35,6 +35,7 @@ import time
 from models import create_mask
 import logging
 
+
 class Env_Wrapper(object):
     def __init__(self, name):
 
@@ -194,6 +195,40 @@ class TCP_Env_Wrapper(object):
             signal.signal(signal.SIGTERM, self.handler_term)
             if self.config.load is not None and self.use_normalizer == True:
                 _ = self.normalizer.load_stats()
+                
+            # Define log file path
+            LOG_FILE = "/mydata/env-log"+str(self.config.task)
+
+            # Set up logging
+            logging.basicConfig(
+                filename=LOG_FILE,
+                filemode="a",  # Append mode
+                format="%(asctime)s - %(levelname)s - %(message)s",
+                level=logging.INFO
+            )
+
+            # Create logger object
+            self.logger = logging.getLogger()
+
+            # Redirect print statements to log file
+            class LoggerWriter:
+                def __init__(self, log_func):
+                    self.log_func = log_func  # log_func should be logger.info or logger.error
+
+                def write(self, message):
+                    if message.strip():  # Avoid logging empty lines
+                        self.log_func(message.strip())
+
+                def flush(self):  # Required for compatibility with sys.stdout
+                    pass
+
+            # Redirect stdout and stderr to log file
+            sys.stdout = LoggerWriter(self.logger.info)
+            sys.stderr = LoggerWriter(self.logger.error)
+
+            # Example usage: print("This will be logged in /mydata/env-log")
+            print("Logging initialized. All output will be saved to", LOG_FILE)
+            
 
     def handler_term(self, signum, frame):
         print("python program terminated usking Kill -15")
@@ -307,6 +342,7 @@ class TCP_Env_Wrapper(object):
     def get_state(self, evaluation=False):
         succeed = False
         error_cnt = 0
+        print(f"get_state error_cnt: {error_cnt}")
         while 1:
             # Read value from shared memory
             try:
@@ -314,7 +350,7 @@ class TCP_Env_Wrapper(object):
 
             except sysv_ipc.ExistentialError:
                 print("No shared memory Now, python ends gracefully :)")
-                logger.info("No shared memory Now, python ends gracefully :)")
+                self.logger.info("No shared memory Now, python ends gracefully :)")
                 sys.exit(0)
 
             memory_value = memory_value.decode("unicode_escape")
@@ -345,8 +381,10 @@ class TCP_Env_Wrapper(object):
                     wwwwww = ""
 
             error_cnt = error_cnt + 1
+            print(f"error_cnt increment: {error_cnt}")
             if error_cnt > 24000:
                 error_cnt = 0
+                print(f"error_cnt reaching max reset: {error_cnt}")
                 print(
                     "After 3 min, We didn't get any state from the server. Actor "
                     + str(self.config.task)
@@ -357,13 +395,14 @@ class TCP_Env_Wrapper(object):
             sleep(0.01)
 
         error_cnt = 0
+        print(f"error_cnt reset before succeed: {error_cnt}")
         if succeed == False:
             raise ValueError("read Nothing new from shrmem for a long time")
         reward = 0
         state = np.zeros(1)
         w = s0
-        logger.info("s0 length: "+str(len(s0)))
-        logger.info("Input params: "+str(self.params.dict['input_dim']))
+        self.logger.info("s0 length: "+str(len(s0)))
+        self.logger.info("Input params: "+str(self.params.dict['input_dim']))
         # TODO: why would this fall into the second branch?
         if len(s0) == (self.params.dict["input_dim"]):
             d = s0[0]
@@ -513,10 +552,10 @@ class TCP_Env_Wrapper(object):
 
             # state is currently something like shape (N,).
             # We'll do:
-            logger.info(f"state shape: {state.shape}")
-            logger.info(f"transformer_embedding shape: {self.current_transformer_embedding.shape}")
+            self.logger.info(f"state shape: {state.shape}")
+            self.logger.info(f"transformer_embedding shape: {self.current_transformer_embedding.shape}")
             state = np.concatenate([state, self.current_transformer_embedding], axis=0)
-            logger.info(f"new state shape: {state.shape}")
+            self.logger.info(f"new state shape: {state.shape}")
 
             self.prev_rid = rid
             return (
@@ -661,7 +700,7 @@ class Normalizer:
             json.dump(dic, fp)
 
         print("--------save stats at{}--------".format(self.params.dict["train_dir"]))
-        logger.info(
+        self.logger.info(
             "--------save stats at{}--------".format(self.params.dict["train_dir"])
         )
 
