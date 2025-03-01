@@ -162,7 +162,7 @@ class TCP_Env_Wrapper(object):
             self.max_token_window_size = 10
             # This will hold the embedding you append to thef RL state.
             # Initialize to zeros so if we haven't got 10 tokens yet, we use a zero-vector
-            self.embedding_size = 16
+            self.embedding_size = 64
             self.current_transformer_embedding = np.zeros(self.embedding_size, dtype=np.float32)
 
             # If you already know global min/max for base_rtt from offline analysis,
@@ -173,7 +173,7 @@ class TCP_Env_Wrapper(object):
 
             # A reference to your trained Transformer model
             self.DEVICE = 'cpu'
-            self.transformer_model = torch.load('/users/debajit/ConstrainedOrca/models/complete-models/Checkpoint-Combined_10RTT_6col_Transformer3_64_5_5_16_4_lr_1e-05-999iter.p', map_location=self.DEVICE)
+            self.transformer_model = torch.load('/users/debajit/ConstrainedOrca/models/complete-models/Checkpoint-Large_Combined_10RTT_6col_Transformer3_256_8_8_64_8_lr_1e-05-999iter.p', map_location=self.DEVICE)
             self.bucket_boundaries_ccbench = {
                 1: [0.12, 0.2, 0.28, 0.43, 0.55, 0.83, 1.03, 1.29, 1.63, 2.12, 3.64, 4.02, 5.74, 8, 12, 14],
                 2: [0.01, 0.3, 0.38, 0.44, 0.49, 0.54, 0.6, 0.68, 0.84, 1.41, 3, 5, 205, 395, 1206],
