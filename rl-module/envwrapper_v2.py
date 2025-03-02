@@ -204,6 +204,7 @@ class TCP_Env_Wrapper(object):
             # This will hold the embedding you append to thef RL state.
             # Initialize to zeros so if we haven't got 10 tokens yet, we use a zero-vector
             self.embedding_size = 16
+            
             self.current_transformer_embedding = np.zeros(self.embedding_size, dtype=np.float32)
 
             # If you already know global min/max for base_rtt from offline analysis,
