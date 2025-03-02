@@ -882,15 +882,15 @@ def main():
             else:
                 mon_sess = tf.train.MonitoredTrainingSession(
                     master=server.target,
-                    save_checkpoint_secs=15,
+                    save_checkpoint_secs=1000,
                     save_summaries_secs=None,
                     save_summaries_steps=None,
                     is_chief=is_learner,
                     checkpoint_dir=params.dict["ckptdir"],
                     config=tfconfig,
-                    hooks=[tf.train.CheckpointSaverHook(
+                    chief_only_hooks=[tf.train.CheckpointSaverHook(
                         checkpoint_dir=params.dict["ckptdir"],
-                        save_secs=15,
+                        save_secs=1000,
                         saver=tf.train.Saver(max_to_keep=None)  # Keep all checkpoints
                     )]
                 )

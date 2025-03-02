@@ -14,7 +14,7 @@ if [ $# -eq 17 ] || [ $# -eq 18 ]; then
     snt_model_wo_ibp=${11}
     cur_dir=`pwd -P`
     scheme_="cubic"
-    max_steps=500000        # MAX_SAMPLES_PER_ACTOR
+    max_steps=2500000        # MAX_SAMPLES_PER_ACTOR
     eval_duration=30000000
     num_actors=${12}        #Number of actors on each node
     k_symbolic_components=${13}
