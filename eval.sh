@@ -80,7 +80,7 @@ then
     then
         dl=`echo $downl | grep -oP '\d+$'`
     else
-        dl=30 # Most time steps are less than 30Mbps in the variable link traces.
+        dl=35 # Most time steps are less than 30Mbps in the variable link traces.
     fi
 
     # Use qsize either 2*BDP or 10*BDP.
