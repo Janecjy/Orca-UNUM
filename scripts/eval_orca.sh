@@ -43,10 +43,10 @@ mkdir -p $results_dir
 
 eval_k_steps=1
 eval_k_symbolic_components=25
-reward_mode="raw-sym"
+reward_mode="raw"
 
 # Running only for 1 epochs for quick evaluation, followed by 1500 epochs for symbolic reward calculation.
-max_eval_actor_epochs=30
+max_eval_actor_epochs=1
 
 # Use seed 0 for eval.
 seed=0

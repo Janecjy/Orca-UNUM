@@ -17,7 +17,7 @@ then
     cur_dir=`pwd -P`
     scheme_="cubic"
     max_steps=500000         #Run untill you collect 50k samples per actor
-    eval_duration=30
+    eval_duration=30000000
     num_actors=${12}
     k_symbolic_components=${13} # For evaluation.
     k=${14} # For evaluation.
@@ -40,7 +40,7 @@ then
     sed -i "s/\"memsize\"\: 2553600/\"memsize\"\: $memory_size/" "${dir}/params.json"
     sudo killall -s9 python client orca-server-mahimahi_v2
 
-    epoch=1000
+    epoch=20
     act_port=$port_base
 
     # If you are here: You are going to perform an evaluation over an emulated link
