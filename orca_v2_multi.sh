@@ -219,7 +219,7 @@ if [ $# -eq 17 ] || [ $# -eq 18 ]; then
        for this_actor_ip in $ACTOR_NODE_IPS; do
         if [ "$LEARNER_NODE_IP" != "$this_actor_ip" ]; then
             echo "[TRAIN] START double check for $this_actor_ip"
-            ssh -o StrictHostKeyChecking=no $cloudlab_username@$this_actor_ip "while [ \$(ps aux | grep '[d]5_v2.py' | wc -l) -ne 0 ]; do sleep 1; done"
+            ssh -o StrictHostKeyChecking=no $cloudlab_username@$this_actor_ip "ps aux | grep '[d]5_v2.py' | awk '{print \$2}' | xargs -r kill -9"
             echo "[TRAIN] END double check for $this_actor_ip"
         fi
        done
