@@ -22,10 +22,10 @@ k_symbolic_components=2
 k=3
 reward_mode="raw"
 threshold_unscaled=50
-seed=124
+seed=324
 constraints_id=6 # The id of the constraint to use. 6 for safety; 7 for robustness.
 x2=1
-cloudlab_username=debajit
+cloudlab_username=dinko
 
 if [ "$threshold_unscaled" -le 0 ] || [ "$threshold_unscaled" -ge 100 ]; then
   echo "Argument <threshold> is out of range (0, 100). Exiting."

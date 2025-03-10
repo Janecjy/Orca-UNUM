@@ -536,26 +536,19 @@ class TCP_Env_Wrapper(object):
 
             # logger.info("accumulated_time: "+str(self.accumulated_time))
             # logger.info("base_rtt: "+str(self.base_rtt))
-            # if self.accumulated_time >= self.base_rtt > 0:
-            #     # We have enough data for 1 token
-            #     token = self.compute_token()
-            #     # logger.info("New token: "+str(token))
-            #     self.token_window.append(token)
-            #     if len(self.token_window) > self.max_token_window_size:
-            #         self.token_window.pop(0)
-            #     # we made a new token, so set flag
-            #     new_token_created = True
-            token = self.compute_token()
-            # logger.info("New token: "+str(token))
-            self.token_window.append(token)
-            if len(self.token_window) > self.max_token_window_size:
-                self.token_window.pop(0)
-            # we made a new token, so set flag
-            new_token_created = True
+            if self.accumulated_time >= self.base_rtt > 0:
+                # We have enough data for 1 token
+                token = self.compute_token()
+                # logger.info("New token: "+str(token))
+                self.token_window.append(token)
+                if len(self.token_window) > self.max_token_window_size:
+                    self.token_window.pop(0)
+                # we made a new token, so set flag
+                new_token_created = True
 
-            # reset accumulation | need to change this back to normal
-            self.raw_feature_buffer.clear()
-            self.accumulated_time = 0.0
+                # reset accumulation
+                self.raw_feature_buffer.clear()
+                self.accumulated_time = 0.0
 
             # 3) Only if a new token was created AND we have the full 10 tokens
             #    do we run the transformer to get a new embedding.
